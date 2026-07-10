@@ -1,4 +1,5 @@
-{:catalog/id "jp-energy-public-statistics"
+{:catalog/id "jp.go.meti.enecho"
+ :catalog/source-domain "enecho.meti.go.jp"
  :catalog/title "日本の資源・エネルギー統計：原典カタログ"
  :catalog/retrieved-at "2026-07-10"
  :catalog/licensing-note "原典は資源エネルギー庁の公表資料。再利用時は各原典の利用条件を確認する。"

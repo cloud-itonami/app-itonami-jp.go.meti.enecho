@@ -37,8 +37,17 @@
   {:finding/id :thermal-dependence
    :finding/statement "火力（バイオマス除く）はなお6,690億kWh、全発電の67.5%であり、天然ガス3,194億kWhと石炭2,785億kWhが中心である。"
    :finding/evidence [:electricity-generation]
-   :finding/interpretation "非化石比率上昇は確認できるが、安定供給と脱炭素を評価する際はLNG・石炭への依存を別々に追跡する。"}]
+   :finding/interpretation "非化石比率上昇は確認できるが、安定供給と脱炭素を評価する際はLNG・石炭への依存を別々に追跡する。"}
+  {:finding/id :end-use-oil-decline-and-electrification
+   :finding/statement "最終消費の石油は2024年度5,171PJ（2013年度比-25.0%）まで低下した一方、電力は3,171PJで前年比0.6%増である。"
+   :finding/evidence [:enecho/final-energy-by-source-fy]
+   :finding/interpretation "電化の進展を推定する際は、電力の増減だけでなく最終需要総量の縮小と同時に読む。"}
+  {:finding/id :manufacturing-demand
+   :finding/statement "製造業の最終エネルギー消費は4,686PJで前年比4.1%減、2013年度比23.5%減である。"
+   :finding/evidence [:enecho/final-energy-by-sector-fy]
+   :finding/interpretation "企業・事業所他部門の減少を効率改善だけとみなさず、生産活動の変動と原単位を併記して評価する。"}]
  :analysis/limitations
  ["総合エネルギー統計は遡及改訂される。異なる公表回の値を同一時系列として比較しない。"
   "『火力（バイオマスを除く）』と再エネ集計のバイオマスの扱いを二重計上しない。"
-  "CO2の9.1億tは原典の丸め値。厳密な差分計算には本表の未丸め値を取得する。"]}
+  "CO2の9.1億tは原典の丸め値。厳密な差分計算には本表の未丸め値を取得する。"
+  "2023年度以降は標準発熱量が改訂されている。公表回をまたぐPJ値の比較では、同一releaseの遡及系列を使う。"]}

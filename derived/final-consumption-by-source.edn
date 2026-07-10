@@ -1,0 +1,15 @@
+{:series/id :enecho/final-energy-by-source-fy
+ :series/source :enecho/total-energy-fy2024-summary
+ :series/release "2026-04-14"
+ :series/frequency :fiscal-year
+ :series/unit "PJ"
+ :series/observations
+ [{:fy 1990 :total 13545 :coal 1628 :oil 7525 :natural-gas 58 :city-gas 511 :electricity 2753 :heat 1015 :renewable-and-unutilized 56}
+  {:fy 2010 :total 14687 :coal 1447 :oil 7261 :natural-gas 68 :city-gas 1089 :electricity 3728 :heat 1066 :renewable-and-unutilized 28}
+  {:fy 2013 :total 14065 :coal 1463 :oil 6893 :natural-gas 69 :city-gas 1065 :electricity 3562 :heat 972 :renewable-and-unutilized 40}
+  {:fy 2020 :total 12064 :coal 1118 :oil 5732 :natural-gas 55 :city-gas 992 :electricity 3288 :heat 838 :renewable-and-unutilized 40}
+  {:fy 2021 :total 12253 :coal 1230 :oil 5679 :natural-gas 57 :city-gas 1036 :electricity 3326 :heat 883 :renewable-and-unutilized 42}
+  {:fy 2022 :total 11830 :coal 1127 :oil 5544 :natural-gas 57 :city-gas 988 :electricity 3247 :heat 826 :renewable-and-unutilized 41}
+  {:fy 2023 :total 11509 :coal 1099 :oil 5376 :natural-gas 57 :city-gas 959 :electricity 3151 :heat 827 :renewable-and-unutilized 40}
+  {:fy 2024 :total 11280 :coal 1057 :oil 5171 :natural-gas 59 :city-gas 989 :electricity 3171 :heat 783 :renewable-and-unutilized 50}]
+ :series/extraction-note "『令和6年度エネルギー需給実績（確報）概要』p.2 のエネルギー源別最終エネルギー消費表から転記。2023年度以降は標準発熱量の改訂値が適用されている。"}

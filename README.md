@@ -1,6 +1,6 @@
-# japan-energy-statistics
+# jp.go.meti.enecho
 
-資源エネルギー庁などが公表する日本のエネルギー統計について、原典、抽出した時系列、算式と分析結論を一緒に保全する DataLad dataset です。
+`enecho.meti.go.jp`（資源エネルギー庁）が公表する日本のエネルギー統計について、原典、抽出した時系列、算式と分析結論を一緒に保全する DataLad dataset です。リポジトリ名は出典ドメインの reverse-domain 表記です。
 
 ## Layout
 
