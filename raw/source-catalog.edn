@@ -11,7 +11,7 @@
    :source/landing-page "https://www.enecho.meti.go.jp/statistics/total_energy/results.html"
    :source/local-path "raw/enecho/gaiyou2024fykaku.pdf"
    :source/media-type "application/pdf"
-   :source/bytes 1096074
+   :source/bytes 1095696
    :source/sha256 "bd6f33b998aa00897692cec5e90a3906b98935733edbdba0a472742f994f8d7f"
    :source/status :official-final
    :source/covers {:fiscal-years [1990 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024]
@@ -24,7 +24,7 @@
    :source/landing-page "https://www.enecho.meti.go.jp/statistics/electric_power/ep002/results_archive.html"
    :source/local-path "raw/enecho/electric-power-2024.pdf"
    :source/media-type "application/pdf"
-   :source/bytes 919348
+   :source/bytes 918781
    :source/sha256 "8713a07fa999fa995d5ed6da00c7fa54dbeb45dded63d1de168e7f616fd8fdc5"
    :source/status :official-annual-survey
    :source/covers {:fiscal-year 2024
