@@ -1,0 +1,1 @@
+6f9c1afd-488d-4d5d-84e6-5beb3f2aa01e bucket=gftdcojp-m365-annex chunk=50MiB datacenter=US encryption=none fileprefix=japan-energy-statistics/ host=s3.us-west-004.backblazeb2.com name=b2 port=443 protocol=https signature=v4 storageclass=STANDARD type=S3 timestamp=1783658225s
