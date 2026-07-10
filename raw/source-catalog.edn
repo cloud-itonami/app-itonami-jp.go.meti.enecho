@@ -1,0 +1,34 @@
+{:catalog/id "jp-energy-public-statistics"
+ :catalog/title "日本の資源・エネルギー統計：原典カタログ"
+ :catalog/retrieved-at "2026-07-10"
+ :catalog/licensing-note "原典は資源エネルギー庁の公表資料。再利用時は各原典の利用条件を確認する。"
+ :sources
+ [{:source/id :enecho/total-energy-fy2024-summary
+   :source/title "令和6年度（2024年度）エネルギー需給実績（確報）概要"
+   :source/publisher "経済産業省 資源エネルギー庁"
+   :source/released-at "2026-04-14"
+   :source/url "https://www.enecho.meti.go.jp/statistics/total_energy/pdf/gaiyou2024fykaku.pdf"
+   :source/landing-page "https://www.enecho.meti.go.jp/statistics/total_energy/results.html"
+   :source/local-path "raw/enecho/gaiyou2024fykaku.pdf"
+   :source/media-type "application/pdf"
+   :source/bytes 1096074
+   :source/sha256 "bd6f33b998aa00897692cec5e90a3906b98935733edbdba0a472742f994f8d7f"
+   :source/status :official-final
+   :source/covers {:fiscal-years [1990 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024]
+                   :subjects [:final-energy-consumption :generation :co2-emissions]}}
+  {:source/id :enecho/electric-power-survey-2024
+   :source/title "電力調査統計 2024年4月〜2025年3月 結果概要"
+   :source/publisher "経済産業省 資源エネルギー庁 電力・ガス事業部"
+   :source/released-at "2025-10-02"
+   :source/url "https://www.enecho.meti.go.jp/statistics/electric_power/ep002/pdf/2024/0-2024.pdf"
+   :source/landing-page "https://www.enecho.meti.go.jp/statistics/electric_power/ep002/results_archive.html"
+   :source/local-path "raw/enecho/electric-power-2024.pdf"
+   :source/media-type "application/pdf"
+   :source/bytes 919348
+   :source/sha256 "8713a07fa999fa995d5ed6da00c7fa54dbeb45dded63d1de168e7f616fd8fdc5"
+   :source/status :official-annual-survey
+   :source/covers {:fiscal-year 2024
+                   :subjects [:monthly-generation :electricity-demand :generation-fuel]}}]
+ :revision-policy {:baseline :official-final
+                   :rule "総合エネルギー統計は遡及改訂される。release ごとに raw と derived を追加し、旧 release を削除しない。"
+                   :cross-source-rule "発電量は統計ごとにデータソース・定義が異なり得るため、総合エネルギー統計と電力調査統計の値を無断で混在させない。"}}

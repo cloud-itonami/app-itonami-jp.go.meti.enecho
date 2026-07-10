@@ -1,0 +1,36 @@
+{:series/id :enecho/energy-balance-fy
+ :series/source :enecho/total-energy-fy2024-summary
+ :series/release "2026-04-14"
+ :series/frequency :fiscal-year
+ :series/unit {:energy "PJ" :generation "100-million-kwh"}
+ :series/observations
+ [{:fy 2013
+   :final-energy-pj 14065
+   :generation-100m-kwh 10845
+   :thermal-excluding-biomass-100m-kwh 9573
+   :non-fossil-100m-kwh 1272
+   :renewables-including-hydro-100m-kwh 1179
+   :nuclear-100m-kwh 93}
+  {:fy 2023
+   :final-energy-pj 11509
+   :generation-100m-kwh 9876
+   :thermal-excluding-biomass-100m-kwh 6775
+   :non-fossil-100m-kwh 3101
+   :renewables-including-hydro-100m-kwh 2261
+   :nuclear-100m-kwh 841}
+  {:fy 2024
+   :final-energy-pj 11280
+   :generation-100m-kwh 9911
+   :thermal-excluding-biomass-100m-kwh 6690
+   :non-fossil-100m-kwh 3221
+   :renewables-including-hydro-100m-kwh 2286
+   :nuclear-100m-kwh 935
+   :coal-100m-kwh 2785
+   :natural-gas-100m-kwh 3194
+   :oil-etc-100m-kwh 711
+   :hydro-100m-kwh 735
+   :solar-100m-kwh 981
+   :wind-100m-kwh 117
+   :geothermal-100m-kwh 39
+   :biomass-100m-kwh 414}]
+ :series/extraction-note "資源エネルギー庁『令和6年度エネルギー需給実績（確報）概要』p.2, p.5 の表から転記。原典の単位『億kWh』を :generation-100m-kwh として明示する。"}

@@ -1,0 +1,44 @@
+{:analysis/id :jp-energy/fy2024-review
+ :analysis/as-of "2026-07-10"
+ :analysis/baseline {:source :enecho/total-energy-fy2024-summary
+                     :release "2026-04-14"
+                     :fiscal-year 2024
+                     :status :official-final}
+ :analysis/method
+ {:shares "構成比 = 発電量 / 総発電電力量 × 100。百分率は計算後に小数第1位へ丸める。"
+  :changes "増減率 = (当年値 / 比較年値 - 1) × 100。"
+  :scope "総合エネルギー統計の『発電電力量』を使用。電力調査統計の月次系列とは定義差があり得るため同一系列として接続しない。"}
+ :analysis/statistics
+ {:final-energy-consumption {:fy2024-pj 11280 :fy2023-pj 11509 :fy2013-pj 14065 :yoy-percent -2.0 :change-from-2013-percent -19.8}
+  :electricity-generation
+  {:fy2024-100m-kwh 9911
+   :fy2023-100m-kwh 9876
+   :yoy-percent 0.4
+   :thermal-excluding-biomass {:value-100m-kwh 6690 :share-percent 67.5 :yoy-percent -1.2}
+   :non-fossil {:value-100m-kwh 3221 :share-percent 32.5 :yoy-percent 3.9}
+   :renewables-including-hydro {:value-100m-kwh 2286 :share-percent 23.1 :yoy-percent 1.1}
+   :nuclear {:value-100m-kwh 935 :share-percent 9.4 :yoy-percent 11.2}
+   :fossil-fuel-components {:coal-100m-kwh 2785 :natural-gas-100m-kwh 3194 :oil-etc-100m-kwh 711}
+   :renewable-components {:hydro-100m-kwh 735 :solar-100m-kwh 981 :wind-100m-kwh 117 :geothermal-100m-kwh 39 :biomass-100m-kwh 414}}
+  :co2 {:energy-origin-co2-fy2024 "9.1億t（原典の丸め表示）" :yoy-percent -1.6 :change-from-2013-percent -26.6 :electricity-use-end-intensity-kg-co2-per-kwh 0.45 :intensity-yoy-percent -1.8}}
+ :analysis/findings
+ [{:finding/id :final-demand-contraction
+   :finding/statement "最終エネルギー消費は2013年度比19.8%減、2024年度は前年比2.0%減である。"
+   :finding/evidence [:final-energy-consumption]
+   :finding/interpretation "供給構成だけでなく最終需要の縮小が排出減少に寄与しているため、電源転換だけの効果として解釈しない。"}
+  {:finding/id :non-fossil-expansion
+   :finding/statement "2024年度の非化石電源比率は32.5%で、火力（バイオマス除く）は67.5%まで低下した。"
+   :finding/evidence [:electricity-generation]
+   :finding/interpretation "非化石比率の前年差は、再エネの小幅増より原子力の増加が主に牽引している。"}
+  {:finding/id :renewable-composition
+   :finding/statement "再エネ（含む水力）2,286億kWhのうち太陽光981億kWhが最大で、風力117億kWh・地熱39億kWhはなお小さい。"
+   :finding/evidence [:electricity-generation]
+   :finding/interpretation "再エネ総量の増加だけでは変動性・系統制約を評価できない。電源別、地域別、出力抑制・蓄電の補助系列を追加する必要がある。"}
+  {:finding/id :thermal-dependence
+   :finding/statement "火力（バイオマス除く）はなお6,690億kWh、全発電の67.5%であり、天然ガス3,194億kWhと石炭2,785億kWhが中心である。"
+   :finding/evidence [:electricity-generation]
+   :finding/interpretation "非化石比率上昇は確認できるが、安定供給と脱炭素を評価する際はLNG・石炭への依存を別々に追跡する。"}]
+ :analysis/limitations
+ ["総合エネルギー統計は遡及改訂される。異なる公表回の値を同一時系列として比較しない。"
+  "『火力（バイオマスを除く）』と再エネ集計のバイオマスの扱いを二重計上しない。"
+  "CO2の9.1億tは原典の丸め値。厳密な差分計算には本表の未丸め値を取得する。"]}
