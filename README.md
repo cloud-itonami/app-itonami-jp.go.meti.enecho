@@ -11,6 +11,6 @@
 
 ## Reproduce
 
-`datalad get raw/enecho/` で原典を取得し、`bb -e '(clojure.edn/read-string (slurp "analysis/2024-fy-review.edn"))'` で EDN の構文を検証できます。
+`datalad get raw/enecho/` で原典を取得し、`kbb -e '(clojure.edn/read-string (slurp "analysis/2024-fy-review.edn"))'` で EDN の構文を検証できます。
 
 2024年度の総合エネルギー統計は確報（2026-04-14 公表）を使用する。月次の電力調査統計は訂正され得るため、分析の基準年はこの確報に固定し、月次 PDF は補助証拠として別に保持する。原典更新時は既存値を上書きせず、新しい `:release` を追加して改訂差を明示する。
