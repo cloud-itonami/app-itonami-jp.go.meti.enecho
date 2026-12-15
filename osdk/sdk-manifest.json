@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-jp-go-meti-enecho-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiJpGoMetiEnecho",
+  "ontologySha256": "bb09c7f683eef7c70858fa33085003e5da6a99ca77823038cf9dc387cd3b5dcb",
+  "ontologyMetadataSha256": "c26988a96340d1379487fcfccfc5d8eaee3dc835624eca4eb935a5a54dde99a0",
+  "sdkTreeSha256": "c98c2ec75a8637a7e43a2eb7717dbd85570e02bdd15f1e4b71868c7fb34547f7",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "69b9fb63e0abf90f4465442d13c04fa8853efc71c2b0f3b59204796cf7056d65"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "8aefb947f34cf4f9736932367b456d1d429d14187376f9d67ed36cd22caf046b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "3c0c1de338c78f0e6c68077c2677005e9aca40f15196c4edb3f134c77f3cbfd8"
+    },
+    {
+      "path": "sdk/ontology/actions/authorAnalyticalReview.ts",
+      "sha256": "0bca2765e319e25664707ae33a6aedf90b44aed3d5dec5cfebb991fb35944dab"
+    },
+    {
+      "path": "sdk/ontology/actions/computeConsumptionBreakdown.ts",
+      "sha256": "5034f6fe99d82f2bd14c9c8d21eb9145ca681dd4fca8ed7b713c7e035d348194"
+    },
+    {
+      "path": "sdk/ontology/actions/extractEnergyTimeSeries.ts",
+      "sha256": "5c85322d11db92c3491269e735912a929df82c67dd35c68cad05ff5d047c13c7"
+    },
+    {
+      "path": "sdk/ontology/actions/registerSourceDocument.ts",
+      "sha256": "4b93c3806029a68ee97f8d9af04d090ba5b44e6e1f83b455b69de95f50cdf873"
+    },
+    {
+      "path": "sdk/ontology/actions/updateSourceCatalogEntry.ts",
+      "sha256": "9a0c930f891e8cae9e62adc52c8fa10b1a5049ade91977ac254b8aa23b2d6dc0"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "cdcf910b973acd4119c140a8cac049e4d225a43a6a8b4c59813dab6c1fa76e21"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ec413f32af695cef60769ff2cd60091e4f9c97d82d68b6d970b372956f5063d1"
+    },
+    {
+      "path": "sdk/ontology/objects/AnalyticalReview.ts",
+      "sha256": "756f32d2a285b86e59b494c5972fe40a84565e37e1b762482b3ddc92c82a3b2f"
+    },
+    {
+      "path": "sdk/ontology/objects/ConsumptionBreakdown.ts",
+      "sha256": "ca6f8841815f1af0dbd82ca30f94509b80845463a1b3db28162bd1e270645d98"
+    },
+    {
+      "path": "sdk/ontology/objects/EnergyTimeSeries.ts",
+      "sha256": "c75fdf8fc48d77d54aae740c49b70e40ba243334f74f6592ec0dc6d66fbdab3f"
+    },
+    {
+      "path": "sdk/ontology/objects/SourceCatalogEntry.ts",
+      "sha256": "42b6fa12254dc76e204b988134c2d4c76c65e8573da87dbb055557c4ad74e2c4"
+    },
+    {
+      "path": "sdk/ontology/objects/SourceDocument.ts",
+      "sha256": "bf7d94411d227c9f93d542622c95ca4636032e903005546e01e8674b8d171e81"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
