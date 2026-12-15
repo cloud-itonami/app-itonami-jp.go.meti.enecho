@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-jp.go.meti.enecho
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.enechoenergystatistics.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-jp.go.meti.enecho")
+  (:iri-base "https://itonami.cloud/ns/enecho-energy-statistics#")
+
+  (class :enecho-energy-statistics/SourceDocument
+    (:extends [:kotoba/Resource])
+    (:implements [:enecho-energy-statistics/DomainGovernedArtifact])
+    (:primary-key :enecho-energy-statistics/entityId)
+    (:required [:enecho-energy-statistics/entityId :enecho-energy-statistics/sourceUrl :enecho-energy-statistics/publicationDate :enecho-energy-statistics/retrievalDate :enecho-energy-statistics/sha256Hash :enecho-energy-statistics/releaseVersion :enecho-energy-statistics/isProvisional])
+    (:invariant "Analytical reviews must reference only final (確報) releases; provisional releases are retained as supplementary evidence but never as the bas")
+    (:meaning "Distinguishes provisional (速報) from final (確報) statistical releases to enforce analysis baseline integrity."))
+
+  (class :enecho-energy-statistics/EnergyTimeSeries
+    (:extends [:kotoba/Resource])
+    (:implements [:enecho-energy-statistics/DomainGovernedArtifact])
+    (:primary-key :enecho-energy-statistics/entityId)
+    (:required [:enecho-energy-statistics/entityId :enecho-energy-statistics/seriesName :enecho-energy-statistics/unitOfMeasure :enecho-energy-statistics/observationCount :enecho-energy-statistics/referenceYear :enecho-energy-statistics/lastUpdated])
+    (:invariant "A SourceDocument with a given sourceUrl must have at most one releaseVersion per publicationDate; revisions create a new releaseVersion rath")
+    (:meaning "Ensures that when a source document is revised, existing values are not overwritten but a new release entry is appended to preserve revision"))
+
+  (class :enecho-energy-statistics/ConsumptionBreakdown
+    (:extends [:kotoba/Resource])
+    (:implements [:enecho-energy-statistics/DomainGovernedArtifact])
+    (:primary-key :enecho-energy-statistics/entityId)
+    (:required [:enecho-energy-statistics/entityId :enecho-energy-statistics/breakdownDimension :enecho-energy-statistics/categoryLabel :enecho-energy-statistics/consumptionValue :enecho-energy-statistics/sharePercent :enecho-energy-statistics/referenceYear])
+    (:invariant "SourceDocument records must contain a valid sha256Hash and annexBackend; the binary file itself is never committed directly to Git.")
+    (:meaning "Separates binary PDF content from Git history by storing files in a git-annex special remote (B2) while keeping only the annex key in the re"))
+
+  (class :enecho-energy-statistics/AnalyticalReview
+    (:extends [:kotoba/Resource])
+    (:implements [:enecho-energy-statistics/DomainGovernedArtifact])
+    (:primary-key :enecho-energy-statistics/entityId)
+    (:required [:enecho-energy-statistics/entityId :enecho-energy-statistics/reviewTitle :enecho-energy-statistics/fiscalYear :enecho-energy-statistics/derivationFormula :enecho-energy-statistics/dataQualityNote :enecho-energy-statistics/reviewDate])
+    (:invariant "ConsumptionBreakdown records must have exactly one breakdownDimension value, and the sum of sharePercent across all records for a given dime")
+    (:meaning "Models the two primary dimensions of final energy consumption analysis: by sector (産業別) and by energy source (燃料別)."))
+
+  (class :enecho-energy-statistics/SourceCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:enecho-energy-statistics/DomainGovernedArtifact])
+    (:primary-key :enecho-energy-statistics/entityId)
+    (:required [:enecho-energy-statistics/entityId :enecho-energy-statistics/catalogUrl :enecho-energy-statistics/issueDate :enecho-energy-statistics/retrievalDate :enecho-energy-statistics/revisionPolicy :enecho-energy-statistics/annexBackend])
+    (:invariant "Every AnalyticalReview must cite at least one SourceDocument and link to at least one ConsumptionBreakdown or EnergyTimeSeries to establish")
+    (:meaning "Links analytical conclusions back to their source data and formulas to ensure reproducibility of statistical findings."))
+
+  (relation :enecho-energy-statistics/sourceDocumentYieldsTimeSeries
+    (:from :enecho-energy-statistics/SourceDocument)
+    (:to :enecho-energy-statistics/EnergyTimeSeries)
+    (:foreign-key :enecho-energy-statistics/entityId))
+
+  (relation :enecho-energy-statistics/timeSeriesFeedsConsumptionBreakdown
+    (:from :enecho-energy-statistics/EnergyTimeSeries)
+    (:to :enecho-energy-statistics/ConsumptionBreakdown)
+    (:foreign-key :enecho-energy-statistics/entityId))
+
+  (relation :enecho-energy-statistics/analyticalReviewCitesSourceDocument
+    (:from :enecho-energy-statistics/AnalyticalReview)
+    (:to :enecho-energy-statistics/SourceDocument)
+    (:foreign-key :enecho-energy-statistics/entityId))
+
+  (relation :enecho-energy-statistics/sourceCatalogEntryTracksSourceDocument
+    (:from :enecho-energy-statistics/SourceCatalogEntry)
+    (:to :enecho-energy-statistics/SourceDocument)
+    (:foreign-key :enecho-energy-statistics/entityId))
+
+  (relation :enecho-energy-statistics/consumptionBreakdownInformedByReview
+    (:from :enecho-energy-statistics/ConsumptionBreakdown)
+    (:to :enecho-energy-statistics/AnalyticalReview)
+    (:foreign-key :enecho-energy-statistics/entityId))
+
+  (action :enecho-energy-statistics/register-source-document
+    (:target :enecho-energy-statistics/SourceDocument)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a newly retrieved ENECHO publication with its URL, SHA-256 hash, release version, and provisional/final flag."))
+
+  (action :enecho-energy-statistics/extract-energy-time-series
+    (:target :enecho-energy-statistics/EnergyTimeSeries)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Extract a reusable time series from a source document, recording the unit of measure, observation count, and reference year."))
+
+  (action :enecho-energy-statistics/compute-consumption-breakdown
+    (:target :enecho-energy-statistics/ConsumptionBreakdown)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Derive a consumption breakdown by sector or source from linked time series, computing absolute values and percentage shares."))
+
+  (action :enecho-energy-statistics/author-analytical-review
+    (:target :enecho-energy-statistics/AnalyticalReview)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update an analytical review document with derivation formulas, statistical conclusions, and data-quality caveats."))
+
+  (action :enecho-energy-statistics/update-source-catalog-entry
+    (:target :enecho-energy-statistics/SourceCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Add or revise a catalog entry tracking a source's URL, issue date, retrieval date, hash, and revision-handling policy."))
+
+)
