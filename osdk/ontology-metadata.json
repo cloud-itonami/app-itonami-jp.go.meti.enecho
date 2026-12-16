@@ -2,7 +2,7 @@
   "actionTypes": {
     "author-analytical-review": {
       "apiName": "author-analytical-review",
-      "description": "Create or update an analytical review document with derivation formulas, statistical conclusions, and data-quality caveats.",
+      "description": "Author or update an analytical review document that synthesizes consumption breakdowns with interpretations, formulas, and data quality notes.",
       "displayName": "Author Analytical Review",
       "operations": [
         {
@@ -11,30 +11,21 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "dataQualityNote": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DataQualityNote",
-          "required": false,
-          "typeClasses": []
-        },
-        "derivationFormula": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "DerivationFormula",
           "required": true,
           "typeClasses": []
         },
@@ -85,7 +76,7 @@
         },
         "fiscalYear": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
           "displayName": "FiscalYear",
@@ -127,13 +118,49 @@
             }
           }
         },
+        "interpretation": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Interpretation",
+          "required": false,
+          "typeClasses": []
+        },
+        "isFinalized": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsFinalized",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "reviewDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "ReviewDate",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "reviewTitle": {
@@ -143,6 +170,15 @@
           "description": "",
           "displayName": "ReviewTitle",
           "required": true,
+          "typeClasses": []
+        },
+        "reviewerNotes": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReviewerNotes",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +205,7 @@
     },
     "compute-consumption-breakdown": {
       "apiName": "compute-consumption-breakdown",
-      "description": "Derive a consumption breakdown by sector or source from linked time series, computing absolute values and percentage shares.",
+      "description": "Compute a final energy consumption breakdown by sector or by source from extracted time series data, applying the appropriate formula.",
       "displayName": "Compute Consumption Breakdown",
       "operations": [
         {
@@ -178,31 +214,31 @@
         }
       ],
       "parameters": {
-        "breakdownDimension": {
+        "breakdownType": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BreakdownDimension",
+          "displayName": "BreakdownType",
           "required": true,
           "typeClasses": []
         },
-        "categoryLabel": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CategoryLabel",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
-        "consumptionValue": {
+        "consumptionUnit": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ConsumptionValue",
-          "required": true,
+          "displayName": "ConsumptionUnit",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -212,6 +248,15 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "dataQualityNote": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DataQualityNote",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -259,6 +304,24 @@
             }
           }
         },
+        "fiscalYear": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FiscalYear",
+          "required": true,
+          "typeClasses": []
+        },
+        "formulaExpression": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FormulaExpression",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -294,22 +357,31 @@
             }
           }
         },
-        "referenceYear": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ReferenceYear",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "sharePercent": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "totalConsumption": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "SharePercent",
-          "required": false,
+          "displayName": "TotalConsumption",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -336,7 +408,7 @@
     },
     "extract-energy-time-series": {
       "apiName": "extract-energy-time-series",
-      "description": "Extract a reusable time series from a source document, recording the unit of measure, observation count, and reference year.",
+      "description": "Extract individual time series data points from a source document, recording period, value, unit, sector, and source codes.",
       "displayName": "Extract Energy Time Series",
       "operations": [
         {
@@ -345,6 +417,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -434,30 +515,39 @@
             }
           }
         },
-        "lastUpdated": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "LastUpdated",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "observationCount": {
+        "periodLabel": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ObservationCount",
+          "displayName": "PeriodLabel",
           "required": true,
           "typeClasses": []
         },
-        "referenceYear": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ReferenceYear",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sectorCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SectorCode",
           "required": false,
           "typeClasses": []
         },
@@ -470,13 +560,22 @@
           "required": true,
           "typeClasses": []
         },
-        "unitOfMeasure": {
+        "sourceCode": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "UnitOfMeasure",
-          "required": true,
+          "displayName": "SourceCode",
+          "required": false,
+          "typeClasses": []
+        },
+        "unit": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Unit",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -496,6 +595,15 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
+        },
+        "value": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "Value",
+          "required": true,
+          "typeClasses": []
         }
       },
       "rid": "ri.action.extract-energy-time-series",
@@ -503,7 +611,7 @@
     },
     "register-source-document": {
       "apiName": "register-source-document",
-      "description": "Register a newly retrieved ENECHO publication with its URL, SHA-256 hash, release version, and provisional/final flag.",
+      "description": "Register a new METI/ENECHO source document into the ontology, capturing URL, publication date, retrieval date, SHA-256 digest, and release version.",
       "displayName": "Register Source Document",
       "operations": [
         {
@@ -512,12 +620,30 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "documentTitle": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DocumentTitle",
           "required": true,
           "typeClasses": []
         },
@@ -601,12 +727,12 @@
             }
           }
         },
-        "isProvisional": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsProvisional",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -628,21 +754,30 @@
           "required": false,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "retrievalDate": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "RetrievalDate",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "sha256Hash": {
+        "sha256Digest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Sha256Hash",
+          "displayName": "Sha256Digest",
           "required": false,
           "typeClasses": []
         },
@@ -679,7 +814,7 @@
     },
     "update-source-catalog-entry": {
       "apiName": "update-source-catalog-entry",
-      "description": "Add or revise a catalog entry tracking a source's URL, issue date, retrieval date, hash, and revision-handling policy.",
+      "description": "Update an existing source catalog entry with revised URL, retrieval date, or revision policy when a new release of the source document is detected.",
       "displayName": "Update Source Catalog Entry",
       "operations": [
         {
@@ -688,12 +823,39 @@
         }
       ],
       "parameters": {
-        "annexBackend": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AnnexBackend",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "catalogPublicationDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CatalogPublicationDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "catalogRetrievalDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CatalogRetrievalDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "catalogSha256": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CatalogSha256",
           "required": false,
           "typeClasses": []
         },
@@ -795,22 +957,31 @@
             }
           }
         },
-        "issueDate": {
+        "isActive": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "IssueDate",
-          "required": true,
+          "displayName": "IsActive",
+          "required": false,
           "typeClasses": []
         },
-        "retrievalDate": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RetrievalDate",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "revisionPolicy": {
@@ -847,117 +1018,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-jp.go.meti.enecho under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "AnalyticalReview": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -966,19 +1129,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "analyticalReview",
-          "cardinality": "MANY",
-          "displayName": "analyticalReview",
-          "linkTypeRid": "ri.AnalyticalReview.analytical-review-cites-source-document.SourceDocument",
-          "objectTypeApiName": "SourceDocument",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "supportingReviews",
+          "apiName": "consumptionBreakdown",
           "cardinality": "ONE",
-          "displayName": "supportingReviews",
+          "displayName": "consumptionBreakdown",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ConsumptionBreakdown.consumption-breakdown-informed-by-review.AnalyticalReview",
+          "linkTypeRid": "ri.ConsumptionBreakdown.consumption-breakdown-analytical-review.AnalyticalReview",
           "objectTypeApiName": "ConsumptionBreakdown",
           "status": "ACTIVE"
         }
@@ -987,7 +1142,7 @@
         "aliases": [],
         "apiName": "AnalyticalReview",
         "datasources": [],
-        "description": "An EDN-based analysis document containing derivation formulas, statistical conclusions, and data-quality caveats for a given fiscal year.",
+        "description": "An analytical review document containing derived formulas, statistical values, interpretations, and data quality notes for a given fiscal year.",
         "displayName": "Analytical Review",
         "icon": {
           "color": "#2D72D2",
@@ -997,36 +1152,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.AnalyticalReview.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.AnalyticalReview.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "dataQualityNote": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DataQualityNote",
-            "rid": "ri.AnalyticalReview.dataQualityNote",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "derivationFormula": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DerivationFormula",
-            "rid": "ri.AnalyticalReview.derivationFormula",
             "status": {
               "type": "active"
             },
@@ -1071,7 +1214,7 @@
           },
           "fiscalYear": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
             "displayName": "FiscalYear",
             "rid": "ri.AnalyticalReview.fiscalYear",
@@ -1087,6 +1230,54 @@
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.AnalyticalReview.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "interpretation": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Interpretation",
+            "rid": "ri.AnalyticalReview.interpretation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isFinalized": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsFinalized",
+            "rid": "ri.AnalyticalReview.isFinalized",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.AnalyticalReview.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.AnalyticalReview.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1111,6 +1302,18 @@
             },
             "displayName": "ReviewTitle",
             "rid": "ri.AnalyticalReview.reviewTitle",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reviewerNotes": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReviewerNotes",
+            "rid": "ri.AnalyticalReview.reviewerNotes",
             "status": {
               "type": "active"
             },
@@ -1151,7 +1354,7 @@
     "ConsumptionBreakdown": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1160,19 +1363,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "breakdownRecords",
+          "apiName": "timeSeries",
           "cardinality": "ONE",
-          "displayName": "breakdownRecords",
+          "displayName": "timeSeries",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EnergyTimeSeries.time-series-feeds-consumption-breakdown.ConsumptionBreakdown",
+          "linkTypeRid": "ri.EnergyTimeSeries.time-series-consumption-breakdown.ConsumptionBreakdown",
           "objectTypeApiName": "EnergyTimeSeries",
           "status": "ACTIVE"
         },
         {
-          "apiName": "consumptionBreakdown",
+          "apiName": "reviewRecords",
           "cardinality": "MANY",
-          "displayName": "consumptionBreakdown",
-          "linkTypeRid": "ri.ConsumptionBreakdown.consumption-breakdown-informed-by-review.AnalyticalReview",
+          "displayName": "reviewRecords",
+          "linkTypeRid": "ri.ConsumptionBreakdown.consumption-breakdown-analytical-review.AnalyticalReview",
           "objectTypeApiName": "AnalyticalReview",
           "status": "ACTIVE"
         }
@@ -1181,7 +1384,7 @@
         "aliases": [],
         "apiName": "ConsumptionBreakdown",
         "datasources": [],
-        "description": "A derived analysis record showing final energy consumption by sector or by energy source, with computed totals and shares.",
+        "description": "A derived analytical record computing final energy consumption by sector or by source, with associated formulas and statistical results.",
         "displayName": "Consumption Breakdown",
         "icon": {
           "color": "#2D72D2",
@@ -1191,36 +1394,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "breakdownDimension": {
+          "breakdownType": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BreakdownDimension",
-            "rid": "ri.ConsumptionBreakdown.breakdownDimension",
+            "displayName": "BreakdownType",
+            "rid": "ri.ConsumptionBreakdown.breakdownType",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "categoryLabel": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CategoryLabel",
-            "rid": "ri.ConsumptionBreakdown.categoryLabel",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ConsumptionBreakdown.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "consumptionValue": {
+          "consumptionUnit": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "ConsumptionValue",
-            "rid": "ri.ConsumptionBreakdown.consumptionValue",
+            "displayName": "ConsumptionUnit",
+            "rid": "ri.ConsumptionBreakdown.consumptionUnit",
             "status": {
               "type": "active"
             },
@@ -1233,6 +1436,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.ConsumptionBreakdown.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dataQualityNote": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DataQualityNote",
+            "rid": "ri.ConsumptionBreakdown.dataQualityNote",
             "status": {
               "type": "active"
             },
@@ -1275,6 +1490,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "fiscalYear": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FiscalYear",
+            "rid": "ri.ConsumptionBreakdown.fiscalYear",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "formulaExpression": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FormulaExpression",
+            "rid": "ri.ConsumptionBreakdown.formulaExpression",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1287,24 +1526,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "referenceYear": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ReferenceYear",
-            "rid": "ri.ConsumptionBreakdown.referenceYear",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ConsumptionBreakdown.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sharePercent": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ConsumptionBreakdown.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalConsumption": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "SharePercent",
-            "rid": "ri.ConsumptionBreakdown.sharePercent",
+            "displayName": "TotalConsumption",
+            "rid": "ri.ConsumptionBreakdown.totalConsumption",
             "status": {
               "type": "active"
             },
@@ -1345,7 +1596,7 @@
     "EnergyTimeSeries": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1354,19 +1605,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "extractedTimeSeries",
+          "apiName": "sourceDocument",
           "cardinality": "ONE",
-          "displayName": "extractedTimeSeries",
+          "displayName": "sourceDocument",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SourceDocument.source-document-yields-time-series.EnergyTimeSeries",
+          "linkTypeRid": "ri.SourceDocument.source-document-time-series.EnergyTimeSeries",
           "objectTypeApiName": "SourceDocument",
           "status": "ACTIVE"
         },
         {
-          "apiName": "timeSeries",
+          "apiName": "breakdownRecords",
           "cardinality": "MANY",
-          "displayName": "timeSeries",
-          "linkTypeRid": "ri.EnergyTimeSeries.time-series-feeds-consumption-breakdown.ConsumptionBreakdown",
+          "displayName": "breakdownRecords",
+          "linkTypeRid": "ri.EnergyTimeSeries.time-series-consumption-breakdown.ConsumptionBreakdown",
           "objectTypeApiName": "ConsumptionBreakdown",
           "status": "ACTIVE"
         }
@@ -1375,7 +1626,7 @@
         "aliases": [],
         "apiName": "EnergyTimeSeries",
         "datasources": [],
-        "description": "A small reusable time-series dataset extracted from a source document, covering metrics like electricity output, consumption, or fuel mix.",
+        "description": "A small reusable time series extracted from source documents, representing energy consumption or production data points by sector, source, or period.",
         "displayName": "Energy Time Series",
         "icon": {
           "color": "#2D72D2",
@@ -1385,6 +1636,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EnergyTimeSeries.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1445,36 +1708,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUpdated": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastUpdated",
-            "rid": "ri.EnergyTimeSeries.lastUpdated",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EnergyTimeSeries.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "observationCount": {
+          "periodLabel": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ObservationCount",
-            "rid": "ri.EnergyTimeSeries.observationCount",
+            "displayName": "PeriodLabel",
+            "rid": "ri.EnergyTimeSeries.periodLabel",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "referenceYear": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ReferenceYear",
-            "rid": "ri.EnergyTimeSeries.referenceYear",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EnergyTimeSeries.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sectorCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SectorCode",
+            "rid": "ri.EnergyTimeSeries.sectorCode",
             "status": {
               "type": "active"
             },
@@ -1493,12 +1768,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "unitOfMeasure": {
+          "sourceCode": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "UnitOfMeasure",
-            "rid": "ri.EnergyTimeSeries.unitOfMeasure",
+            "displayName": "SourceCode",
+            "rid": "ri.EnergyTimeSeries.sourceCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "unit": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Unit",
+            "rid": "ri.EnergyTimeSeries.unit",
             "status": {
               "type": "active"
             },
@@ -1528,6 +1815,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "value": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "Value",
+            "rid": "ri.EnergyTimeSeries.value",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.EnergyTimeSeries",
@@ -1539,7 +1838,7 @@
     "SourceCatalogEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1548,10 +1847,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceCatalogEntry",
+          "apiName": "sourceDocument",
+          "cardinality": "ONE",
+          "displayName": "sourceDocument",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SourceDocument.source-document-catalog-entry.SourceCatalogEntry",
+          "objectTypeApiName": "SourceDocument",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "sourceDocuments",
           "cardinality": "MANY",
-          "displayName": "sourceCatalogEntry",
-          "linkTypeRid": "ri.SourceCatalogEntry.source-catalog-entry-tracks-source-document.SourceDocument",
+          "displayName": "sourceDocuments",
+          "linkTypeRid": "ri.SourceCatalogEntry.source-catalog-entry-source-document.SourceDocument",
           "objectTypeApiName": "SourceDocument",
           "status": "ACTIVE"
         }
@@ -1560,7 +1868,7 @@
         "aliases": [],
         "apiName": "SourceCatalogEntry",
         "datasources": [],
-        "description": "A metadata record in source-catalog.edn tracking URL, issue date, retrieval date, hash, and revision-handling policy for each ENECHO publication.",
+        "description": "A metadata record in the source catalog that tracks URL, publication date, retrieval date, SHA-256 digest, and revision handling policy for each source document.",
         "displayName": "Source Catalog Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1570,12 +1878,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "annexBackend": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AnnexBackend",
-            "rid": "ri.SourceCatalogEntry.annexBackend",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SourceCatalogEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "catalogPublicationDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CatalogPublicationDate",
+            "rid": "ri.SourceCatalogEntry.catalogPublicationDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "catalogRetrievalDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CatalogRetrievalDate",
+            "rid": "ri.SourceCatalogEntry.catalogRetrievalDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "catalogSha256": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CatalogSha256",
+            "rid": "ri.SourceCatalogEntry.catalogSha256",
             "status": {
               "type": "active"
             },
@@ -1654,24 +1998,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "issueDate": {
+          "isActive": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "IssueDate",
-            "rid": "ri.SourceCatalogEntry.issueDate",
+            "displayName": "IsActive",
+            "rid": "ri.SourceCatalogEntry.isActive",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "retrievalDate": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RetrievalDate",
-            "rid": "ri.SourceCatalogEntry.retrievalDate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SourceCatalogEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SourceCatalogEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1724,7 +2080,7 @@
     "SourceDocument": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1733,29 +2089,46 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceDocument",
+          "apiName": "catalogEntries",
           "cardinality": "MANY",
-          "displayName": "sourceDocument",
-          "linkTypeRid": "ri.SourceDocument.source-document-yields-time-series.EnergyTimeSeries",
+          "displayName": "catalogEntries",
+          "linkTypeRid": "ri.SourceDocument.source-document-catalog-entry.SourceCatalogEntry",
+          "objectTypeApiName": "SourceCatalogEntry",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "timeSeriesRecords",
+          "cardinality": "MANY",
+          "displayName": "timeSeriesRecords",
+          "linkTypeRid": "ri.SourceDocument.source-document-time-series.EnergyTimeSeries",
           "objectTypeApiName": "EnergyTimeSeries",
           "status": "ACTIVE"
         },
         {
-          "apiName": "citedSourceDocuments",
+          "apiName": "catalogEntry",
           "cardinality": "ONE",
-          "displayName": "citedSourceDocuments",
+          "displayName": "catalogEntry",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.AnalyticalReview.analytical-review-cites-source-document.SourceDocument",
-          "objectTypeApiName": "AnalyticalReview",
+          "linkTypeRid": "ri.SourceCatalogEntry.source-catalog-entry-source-document.SourceDocument",
+          "objectTypeApiName": "SourceCatalogEntry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "trackedSourceDocuments",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "trackedSourceDocuments",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SourceCatalogEntry.source-catalog-entry-tracks-source-document.SourceDocument",
-          "objectTypeApiName": "SourceCatalogEntry",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.meti-enecho-energy-statistics-to-repository-anchor.SourceDocument",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.meti-enecho-energy-statistics-to-canonical-parent.SourceDocument",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1763,7 +2136,7 @@
         "aliases": [],
         "apiName": "SourceDocument",
         "datasources": [],
-        "description": "A published PDF or data file from ENECHO (enecho.meti.go.jp), tracked by URL, retrieval date, SHA-256 hash, and release version.",
+        "description": "A published METI/ENECHO energy statistics document (PDF or EDN) that serves as the authoritative primary source for downstream extraction.",
         "displayName": "Source Document",
         "icon": {
           "color": "#2D72D2",
@@ -1773,12 +2146,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SourceDocument.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.SourceDocument.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "documentTitle": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DocumentTitle",
+            "rid": "ri.SourceDocument.documentTitle",
             "status": {
               "type": "active"
             },
@@ -1833,12 +2230,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isProvisional": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsProvisional",
-            "rid": "ri.SourceDocument.isProvisional",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SourceDocument.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1869,6 +2266,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SourceDocument.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "retrievalDate": {
             "dataType": {
               "type": "timestamp"
@@ -1881,12 +2290,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sha256Hash": {
+          "sha256Digest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Sha256Hash",
-            "rid": "ri.SourceDocument.sha256Hash",
+            "displayName": "Sha256Digest",
+            "rid": "ri.SourceDocument.sha256Digest",
             "status": {
               "type": "active"
             },
@@ -1935,54 +2344,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "metiEnechoEnergyStatisticsGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "metiEnechoEnergyStatisticsGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.meti-enecho-energy-statistics-to-repository-anchor.SourceDocument",
+          "objectTypeApiName": "SourceDocument",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "metiEnechoEnergyStatisticsDomainItems",
+          "cardinality": "MANY",
+          "displayName": "metiEnechoEnergyStatisticsDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.meti-enecho-energy-statistics-to-canonical-parent.SourceDocument",
+          "objectTypeApiName": "SourceDocument",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiJpGoMetiEnecho",
-    "description": "Ontology for preserving, tracing, and analyzing Japan's energy statistics published by the Ministry of Economy, Trade and Industry (METI) via the Agency for Natural Resources and Energy (ENECHO).",
+    "description": "Ontology for preserving, extracting, and analyzing Japanese energy statistics published by the Ministry of Economy, Trade and Industry (METI) Agency for Natural Resources and Energy.",
     "displayName": "METI Energy Statistics Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-jp-go-meti-enecho-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

@@ -11,11 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerSourceDocument {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    documentTitle: {
+      displayName: 'DocumentTitle';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,11 +53,11 @@ export namespace registerSourceDocument {
       nullable: false;
       type: 'string';
     };
-    isProvisional: {
-      displayName: 'IsProvisional';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     publicationDate: {
       displayName: 'PublicationDate';
@@ -59,14 +71,20 @@ export namespace registerSourceDocument {
       nullable: true;
       type: 'string';
     };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     retrievalDate: {
       displayName: 'RetrievalDate';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
-    sha256Hash: {
-      displayName: 'Sha256Hash';
+    sha256Digest: {
+      displayName: 'Sha256Digest';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,10 +110,14 @@ export namespace registerSourceDocument {
   };
 
   /**
-   * Register a newly retrieved ENECHO publication with its URL, SHA-256 hash, release version, and provisional/final flag.
+   * Register a new METI/ENECHO source document into the ontology, capturing URL, publication date, retrieval date, SHA-256 digest, and release version.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly documentTitle: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,15 +127,17 @@ export namespace registerSourceDocument {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isProvisional?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly publicationDate: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly releaseVersion?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly retrievalDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sha256Hash?: ActionParam.PrimitiveType<'string'> | null;
+    readonly retrievalDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly sha256Digest?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly sourceUrl: ActionParam.PrimitiveType<'string'>;
 
@@ -125,7 +149,7 @@ export namespace registerSourceDocument {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a newly retrieved ENECHO publication with its URL, SHA-256 hash, release version, and provisional/final flag.
+     * Register a new METI/ENECHO source document into the ontology, capturing URL, publication date, retrieval date, SHA-256 digest, and release version.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerSourceDocument.Params,
@@ -140,22 +164,25 @@ export namespace registerSourceDocument {
 }
 
 /**
- * Register a newly retrieved ENECHO publication with its URL, SHA-256 hash, release version, and provisional/final flag.
+ * Register a new METI/ENECHO source document into the ontology, capturing URL, publication date, retrieval date, SHA-256 digest, and release version.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} documentTitle
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isProvisional]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} publicationDate
  * @param {ActionParam.PrimitiveType<"string">} [releaseVersion]
- * @param {ActionParam.PrimitiveType<"timestamp">} retrievalDate
- * @param {ActionParam.PrimitiveType<"string">} [sha256Hash]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [retrievalDate]
+ * @param {ActionParam.PrimitiveType<"string">} [sha256Digest]
  * @param {ActionParam.PrimitiveType<"string">} sourceUrl
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -163,7 +190,7 @@ export namespace registerSourceDocument {
 export interface registerSourceDocument extends ActionDefinition<registerSourceDocument.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerSourceDocument';
-    description: 'Register a newly retrieved ENECHO publication with its URL, SHA-256 hash, release version, and provisional/final flag.';
+    description: 'Register a new METI/ENECHO source document into the ontology, capturing URL, publication date, retrieval date, SHA-256 digest, and release version.';
     displayName: 'Register Source Document';
     modifiedEntities: {
       SourceDocument: {

@@ -18,49 +18,59 @@ import type {
 
 export namespace ConsumptionBreakdown {
   export type PropertyKeys =
-    | 'breakdownDimension'
-    | 'categoryLabel'
-    | 'consumptionValue'
+    | 'breakdownType'
+    | 'canonicalTargetId'
+    | 'consumptionUnit'
     | 'createdAt'
+    | 'dataQualityNote'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'fiscalYear'
+    | 'formulaExpression'
     | 'governanceStatus'
-    | 'referenceYear'
-    | 'sharePercent'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'totalConsumption'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly breakdownRecords: $SingleLinkAccessor<EnergyTimeSeries>;
-    readonly consumptionBreakdown: AnalyticalReview.ObjectSet;
+    readonly reviewRecords: AnalyticalReview.ObjectSet;
+    readonly timeSeries: $SingleLinkAccessor<EnergyTimeSeries>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BreakdownDimension'
+     *   display name: 'BreakdownType'
      */
-    readonly breakdownDimension: $PropType['string'] | undefined;
+    readonly breakdownType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CategoryLabel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly categoryLabel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsumptionValue'
+     *   display name: 'ConsumptionUnit'
      */
-    readonly consumptionValue: $PropType['double'] | undefined;
+    readonly consumptionUnit: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DataQualityNote'
+     */
+    readonly dataQualityNote: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,21 +92,39 @@ export namespace ConsumptionBreakdown {
     /**
      *   property status: active
      *
+     *   display name: 'FiscalYear'
+     */
+    readonly fiscalYear: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'FormulaExpression'
+     */
+    readonly formulaExpression: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReferenceYear'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly referenceYear: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SharePercent'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sharePercent: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalConsumption'
+     */
+    readonly totalConsumption: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +167,7 @@ export interface ConsumptionBreakdown extends $ObjectTypeDefinition {
     strictProps: ConsumptionBreakdown.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ConsumptionBreakdown';
-    description: 'A derived analysis record showing final energy consumption by sector or by energy source, with computed totals and shares.';
+    description: 'A derived analytical record computing final energy consumption by sector or by source, with associated formulas and statistical results.';
     displayName: 'Consumption Breakdown';
     icon: {
       type: 'blueprint';
@@ -148,14 +176,14 @@ export interface ConsumptionBreakdown extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      breakdownRecords: $ObjectMetadata.Link<EnergyTimeSeries, false>;
-      consumptionBreakdown: $ObjectMetadata.Link<AnalyticalReview, true>;
+      reviewRecords: $ObjectMetadata.Link<AnalyticalReview, true>;
+      timeSeries: $ObjectMetadata.Link<EnergyTimeSeries, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,27 +192,33 @@ export interface ConsumptionBreakdown extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BreakdownDimension'
+       *   display name: 'BreakdownType'
        */
-      breakdownDimension: $PropertyDef<'string', 'nullable', 'single'>;
+      breakdownType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CategoryLabel'
+       *   display name: 'CanonicalTargetId'
        */
-      categoryLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsumptionValue'
+       *   display name: 'ConsumptionUnit'
        */
-      consumptionValue: $PropertyDef<'double', 'nullable', 'single'>;
+      consumptionUnit: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DataQualityNote'
+       */
+      dataQualityNote: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,21 +240,39 @@ export interface ConsumptionBreakdown extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FiscalYear'
+       */
+      fiscalYear: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'FormulaExpression'
+       */
+      formulaExpression: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReferenceYear'
+       *   display name: 'OntologyVerificationState'
        */
-      referenceYear: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SharePercent'
+       *   display name: 'RepositoryAnchorId'
        */
-      sharePercent: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalConsumption'
+       */
+      totalConsumption: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EnergyTimeSeries } from './EnergyTimeSeries.js';
-import type { AnalyticalReview } from './AnalyticalReview.js';
 import type { SourceCatalogEntry } from './SourceCatalogEntry.js';
+import type { EnergyTimeSeries } from './EnergyTimeSeries.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,33 +20,50 @@ import type {
 
 export namespace SourceDocument {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'documentTitle'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isProvisional'
+    | 'ontologyVerificationState'
     | 'publicationDate'
     | 'releaseVersion'
+    | 'repositoryAnchorId'
     | 'retrievalDate'
-    | 'sha256Hash'
+    | 'sha256Digest'
     | 'sourceUrl'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly citedSourceDocuments: $SingleLinkAccessor<AnalyticalReview>;
-    readonly sourceDocument: EnergyTimeSeries.ObjectSet;
-    readonly trackedSourceDocuments: $SingleLinkAccessor<SourceCatalogEntry>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly catalogEntries: SourceCatalogEntry.ObjectSet;
+    readonly catalogEntry: $SingleLinkAccessor<SourceCatalogEntry>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly timeSeriesRecords: EnergyTimeSeries.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DocumentTitle'
+     */
+    readonly documentTitle: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,9 +91,9 @@ export namespace SourceDocument {
     /**
      *   property status: active
      *
-     *   display name: 'IsProvisional'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isProvisional: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -91,15 +109,21 @@ export namespace SourceDocument {
     /**
      *   property status: active
      *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RetrievalDate'
      */
     readonly retrievalDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Sha256Hash'
+     *   display name: 'Sha256Digest'
      */
-    readonly sha256Hash: $PropType['string'] | undefined;
+    readonly sha256Digest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -148,7 +172,7 @@ export interface SourceDocument extends $ObjectTypeDefinition {
     strictProps: SourceDocument.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SourceDocument';
-    description: 'A published PDF or data file from ENECHO (enecho.meti.go.jp), tracked by URL, retrieval date, SHA-256 hash, and release version.';
+    description: 'A published METI/ENECHO energy statistics document (PDF or EDN) that serves as the authoritative primary source for downstream extraction.';
     displayName: 'Source Document';
     icon: {
       type: 'blueprint';
@@ -157,15 +181,17 @@ export interface SourceDocument extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      citedSourceDocuments: $ObjectMetadata.Link<AnalyticalReview, false>;
-      sourceDocument: $ObjectMetadata.Link<EnergyTimeSeries, true>;
-      trackedSourceDocuments: $ObjectMetadata.Link<SourceCatalogEntry, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      catalogEntries: $ObjectMetadata.Link<SourceCatalogEntry, true>;
+      catalogEntry: $ObjectMetadata.Link<SourceCatalogEntry, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      timeSeriesRecords: $ObjectMetadata.Link<EnergyTimeSeries, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -174,9 +200,21 @@ export interface SourceDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DocumentTitle'
+       */
+      documentTitle: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,9 +242,9 @@ export interface SourceDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsProvisional'
+       *   display name: 'OntologyVerificationState'
        */
-      isProvisional: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +260,21 @@ export interface SourceDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RetrievalDate'
        */
       retrievalDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Sha256Hash'
+       *   display name: 'Sha256Digest'
        */
-      sha256Hash: $PropertyDef<'string', 'nullable', 'single'>;
+      sha256Digest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

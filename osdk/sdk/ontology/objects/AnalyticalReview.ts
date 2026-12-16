@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SourceDocument } from './SourceDocument.js';
 import type { ConsumptionBreakdown } from './ConsumptionBreakdown.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,43 +17,40 @@ import type {
 
 export namespace AnalyticalReview {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dataQualityNote'
-    | 'derivationFormula'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'fiscalYear'
     | 'governanceStatus'
+    | 'interpretation'
+    | 'isFinalized'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'reviewDate'
+    | 'reviewerNotes'
     | 'reviewTitle'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly analyticalReview: SourceDocument.ObjectSet;
-    readonly supportingReviews: $SingleLinkAccessor<ConsumptionBreakdown>;
+    readonly consumptionBreakdown: $SingleLinkAccessor<ConsumptionBreakdown>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DataQualityNote'
-     */
-    readonly dataQualityNote: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DerivationFormula'
-     */
-    readonly derivationFormula: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,7 +74,7 @@ export namespace AnalyticalReview {
      *
      *   display name: 'FiscalYear'
      */
-    readonly fiscalYear: $PropType['integer'] | undefined;
+    readonly fiscalYear: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,9 +84,39 @@ export namespace AnalyticalReview {
     /**
      *   property status: active
      *
+     *   display name: 'Interpretation'
+     */
+    readonly interpretation: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsFinalized'
+     */
+    readonly isFinalized: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ReviewDate'
      */
     readonly reviewDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReviewerNotes'
+     */
+    readonly reviewerNotes: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +165,7 @@ export interface AnalyticalReview extends $ObjectTypeDefinition {
     strictProps: AnalyticalReview.StrictProps;
     requiredProps: 'entityId';
     apiName: 'AnalyticalReview';
-    description: 'An EDN-based analysis document containing derivation formulas, statistical conclusions, and data-quality caveats for a given fiscal year.';
+    description: 'An analytical review document containing derived formulas, statistical values, interpretations, and data quality notes for a given fiscal year.';
     displayName: 'Analytical Review';
     icon: {
       type: 'blueprint';
@@ -148,14 +174,13 @@ export interface AnalyticalReview extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      analyticalReview: $ObjectMetadata.Link<SourceDocument, true>;
-      supportingReviews: $ObjectMetadata.Link<ConsumptionBreakdown, false>;
+      consumptionBreakdown: $ObjectMetadata.Link<ConsumptionBreakdown, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,21 +189,15 @@ export interface AnalyticalReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DataQualityNote'
-       */
-      dataQualityNote: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DerivationFormula'
-       */
-      derivationFormula: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,7 +221,7 @@ export interface AnalyticalReview extends $ObjectTypeDefinition {
        *
        *   display name: 'FiscalYear'
        */
-      fiscalYear: $PropertyDef<'integer', 'nullable', 'single'>;
+      fiscalYear: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,9 +231,39 @@ export interface AnalyticalReview extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'Interpretation'
+       */
+      interpretation: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsFinalized'
+       */
+      isFinalized: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ReviewDate'
        */
       reviewDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReviewerNotes'
+       */
+      reviewerNotes: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

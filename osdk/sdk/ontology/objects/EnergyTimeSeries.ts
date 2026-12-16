@@ -18,25 +18,35 @@ import type {
 
 export namespace EnergyTimeSeries {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastUpdated'
-    | 'observationCount'
-    | 'referenceYear'
+    | 'ontologyVerificationState'
+    | 'periodLabel'
+    | 'repositoryAnchorId'
+    | 'sectorCode'
     | 'seriesName'
-    | 'unitOfMeasure'
+    | 'sourceCode'
+    | 'unit'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'value';
 
   export interface Links {
-    readonly extractedTimeSeries: $SingleLinkAccessor<SourceDocument>;
-    readonly timeSeries: ConsumptionBreakdown.ObjectSet;
+    readonly breakdownRecords: ConsumptionBreakdown.ObjectSet;
+    readonly sourceDocument: $SingleLinkAccessor<SourceDocument>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,21 +80,27 @@ export namespace EnergyTimeSeries {
     /**
      *   property status: active
      *
-     *   display name: 'LastUpdated'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastUpdated: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObservationCount'
+     *   display name: 'PeriodLabel'
      */
-    readonly observationCount: $PropType['integer'] | undefined;
+    readonly periodLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReferenceYear'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly referenceYear: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SectorCode'
+     */
+    readonly sectorCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +110,15 @@ export namespace EnergyTimeSeries {
     /**
      *   property status: active
      *
-     *   display name: 'UnitOfMeasure'
+     *   display name: 'SourceCode'
      */
-    readonly unitOfMeasure: $PropType['string'] | undefined;
+    readonly sourceCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Unit'
+     */
+    readonly unit: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -109,6 +131,12 @@ export namespace EnergyTimeSeries {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Value'
+     */
+    readonly value: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +167,7 @@ export interface EnergyTimeSeries extends $ObjectTypeDefinition {
     strictProps: EnergyTimeSeries.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EnergyTimeSeries';
-    description: 'A small reusable time-series dataset extracted from a source document, covering metrics like electricity output, consumption, or fuel mix.';
+    description: 'A small reusable time series extracted from source documents, representing energy consumption or production data points by sector, source, or period.';
     displayName: 'Energy Time Series';
     icon: {
       type: 'blueprint';
@@ -148,19 +176,25 @@ export interface EnergyTimeSeries extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      extractedTimeSeries: $ObjectMetadata.Link<SourceDocument, false>;
-      timeSeries: $ObjectMetadata.Link<ConsumptionBreakdown, true>;
+      breakdownRecords: $ObjectMetadata.Link<ConsumptionBreakdown, true>;
+      sourceDocument: $ObjectMetadata.Link<SourceDocument, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,21 +228,27 @@ export interface EnergyTimeSeries extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastUpdated'
+       *   display name: 'OntologyVerificationState'
        */
-      lastUpdated: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObservationCount'
+       *   display name: 'PeriodLabel'
        */
-      observationCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      periodLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReferenceYear'
+       *   display name: 'RepositoryAnchorId'
        */
-      referenceYear: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SectorCode'
+       */
+      sectorCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +258,15 @@ export interface EnergyTimeSeries extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UnitOfMeasure'
+       *   display name: 'SourceCode'
        */
-      unitOfMeasure: $PropertyDef<'string', 'nullable', 'single'>;
+      sourceCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Unit'
+       */
+      unit: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,6 +279,12 @@ export interface EnergyTimeSeries extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Value'
+       */
+      value: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.EnergyTimeSeries';
     status: 'ACTIVE';
