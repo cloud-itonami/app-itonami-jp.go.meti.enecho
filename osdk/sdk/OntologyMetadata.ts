@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/enecho-energy-statistics-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/meti-enecho-energy-statistics-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-jp-go-meti-enecho-v1';
 /**

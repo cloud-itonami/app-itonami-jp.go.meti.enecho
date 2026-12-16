@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace extractEnergyTimeSeries {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,23 +47,29 @@ export namespace extractEnergyTimeSeries {
       nullable: false;
       type: 'string';
     };
-    lastUpdated: {
-      displayName: 'LastUpdated';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    observationCount: {
-      displayName: 'ObservationCount';
+    periodLabel: {
+      displayName: 'PeriodLabel';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
     };
-    referenceYear: {
-      displayName: 'ReferenceYear';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    sectorCode: {
+      displayName: 'SectorCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     seriesName: {
       displayName: 'SeriesName';
@@ -65,10 +77,16 @@ export namespace extractEnergyTimeSeries {
       nullable: false;
       type: 'string';
     };
-    unitOfMeasure: {
-      displayName: 'UnitOfMeasure';
+    sourceCode: {
+      displayName: 'SourceCode';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    unit: {
+      displayName: 'Unit';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -83,12 +101,20 @@ export namespace extractEnergyTimeSeries {
       nullable: false;
       type: 'string';
     };
+    value: {
+      displayName: 'Value';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
   };
 
   /**
-   * Extract a reusable time series from a source document, recording the unit of measure, observation count, and reference year.
+   * Extract individual time series data points from a source document, recording period, value, unit, sector, and source codes.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,25 +125,31 @@ export namespace extractEnergyTimeSeries {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly lastUpdated?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly observationCount: ActionParam.PrimitiveType<'integer'>;
+    readonly periodLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly referenceYear?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sectorCode?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly seriesName: ActionParam.PrimitiveType<'string'>;
 
-    readonly unitOfMeasure: ActionParam.PrimitiveType<'string'>;
+    readonly sourceCode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly unit?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly value: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Extract a reusable time series from a source document, recording the unit of measure, observation count, and reference year.
+     * Extract individual time series data points from a source document, recording period, value, unit, sector, and source codes.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: extractEnergyTimeSeries.Params,
@@ -132,29 +164,33 @@ export namespace extractEnergyTimeSeries {
 }
 
 /**
- * Extract a reusable time series from a source document, recording the unit of measure, observation count, and reference year.
+ * Extract individual time series data points from a source document, recording period, value, unit, sector, and source codes.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUpdated]
- * @param {ActionParam.PrimitiveType<"integer">} observationCount
- * @param {ActionParam.PrimitiveType<"integer">} [referenceYear]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} periodLabel
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [sectorCode]
  * @param {ActionParam.PrimitiveType<"string">} seriesName
- * @param {ActionParam.PrimitiveType<"string">} unitOfMeasure
+ * @param {ActionParam.PrimitiveType<"string">} [sourceCode]
+ * @param {ActionParam.PrimitiveType<"string">} [unit]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"double">} value
  */
 export interface extractEnergyTimeSeries extends ActionDefinition<extractEnergyTimeSeries.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'extractEnergyTimeSeries';
-    description: 'Extract a reusable time series from a source document, recording the unit of measure, observation count, and reference year.';
+    description: 'Extract individual time series data points from a source document, recording period, value, unit, sector, and source codes.';
     displayName: 'Extract Energy Time Series';
     modifiedEntities: {
       EnergyTimeSeries: {

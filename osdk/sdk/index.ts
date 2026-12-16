@@ -14,6 +14,8 @@ export {
   AnalyticalReview,
   ConsumptionBreakdown,
   EnergyTimeSeries,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   SourceCatalogEntry,
   SourceDocument,
 } from './ontology/objects.js';

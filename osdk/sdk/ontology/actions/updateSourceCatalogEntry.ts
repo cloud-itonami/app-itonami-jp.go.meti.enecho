@@ -11,8 +11,26 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace updateSourceCatalogEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    annexBackend: {
-      displayName: 'AnnexBackend';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    catalogPublicationDate: {
+      displayName: 'CatalogPublicationDate';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    catalogRetrievalDate: {
+      displayName: 'CatalogRetrievalDate';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    catalogSha256: {
+      displayName: 'CatalogSha256';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -53,17 +71,23 @@ export namespace updateSourceCatalogEntry {
       nullable: false;
       type: 'string';
     };
-    issueDate: {
-      displayName: 'IssueDate';
+    isActive: {
+      displayName: 'IsActive';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'boolean';
     };
-    retrievalDate: {
-      displayName: 'RetrievalDate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     revisionPolicy: {
       displayName: 'RevisionPolicy';
@@ -86,10 +110,16 @@ export namespace updateSourceCatalogEntry {
   };
 
   /**
-   * Add or revise a catalog entry tracking a source's URL, issue date, retrieval date, hash, and revision-handling policy.
+   * Update an existing source catalog entry with revised URL, retrieval date, or revision policy when a new release of the source document is detected.
    */
   export interface Params {
-    readonly annexBackend?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly catalogPublicationDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly catalogRetrievalDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly catalogSha256?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly catalogUrl: ActionParam.PrimitiveType<'string'>;
 
@@ -103,9 +133,11 @@ export namespace updateSourceCatalogEntry {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly issueDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly retrievalDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly revisionPolicy?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -117,7 +149,7 @@ export namespace updateSourceCatalogEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Add or revise a catalog entry tracking a source's URL, issue date, retrieval date, hash, and revision-handling policy.
+     * Update an existing source catalog entry with revised URL, retrieval date, or revision policy when a new release of the source document is detected.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: updateSourceCatalogEntry.Params,
@@ -132,21 +164,25 @@ export namespace updateSourceCatalogEntry {
 }
 
 /**
- * Add or revise a catalog entry tracking a source's URL, issue date, retrieval date, hash, and revision-handling policy.
+ * Update an existing source catalog entry with revised URL, retrieval date, or revision policy when a new release of the source document is detected.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [annexBackend]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} catalogPublicationDate
+ * @param {ActionParam.PrimitiveType<"timestamp">} catalogRetrievalDate
+ * @param {ActionParam.PrimitiveType<"string">} [catalogSha256]
  * @param {ActionParam.PrimitiveType<"string">} catalogUrl
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"timestamp">} issueDate
- * @param {ActionParam.PrimitiveType<"timestamp">} retrievalDate
+ * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} [revisionPolicy]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -154,7 +190,7 @@ export namespace updateSourceCatalogEntry {
 export interface updateSourceCatalogEntry extends ActionDefinition<updateSourceCatalogEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'updateSourceCatalogEntry';
-    description: "Add or revise a catalog entry tracking a source's URL, issue date, retrieval date, hash, and revision-handling policy.";
+    description: 'Update an existing source catalog entry with revised URL, retrieval date, or revision policy when a new release of the source document is detected.';
     displayName: 'Update Source Catalog Entry';
     modifiedEntities: {
       SourceCatalogEntry: {

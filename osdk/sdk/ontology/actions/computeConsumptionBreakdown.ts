@@ -11,29 +11,35 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace computeConsumptionBreakdown {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    breakdownDimension: {
-      displayName: 'BreakdownDimension';
+    breakdownType: {
+      displayName: 'BreakdownType';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    categoryLabel: {
-      displayName: 'CategoryLabel';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
-    consumptionValue: {
-      displayName: 'ConsumptionValue';
+    consumptionUnit: {
+      displayName: 'ConsumptionUnit';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    dataQualityNote: {
+      displayName: 'DataQualityNote';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -53,22 +59,40 @@ export namespace computeConsumptionBreakdown {
       nullable: false;
       type: 'string';
     };
+    fiscalYear: {
+      displayName: 'FiscalYear';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    formulaExpression: {
+      displayName: 'FormulaExpression';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    referenceYear: {
-      displayName: 'ReferenceYear';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    sharePercent: {
-      displayName: 'SharePercent';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    totalConsumption: {
+      displayName: 'TotalConsumption';
+      multiplicity: false;
+      nullable: false;
       type: 'double';
     };
     updatedAt: {
@@ -86,16 +110,18 @@ export namespace computeConsumptionBreakdown {
   };
 
   /**
-   * Derive a consumption breakdown by sector or source from linked time series, computing absolute values and percentage shares.
+   * Compute a final energy consumption breakdown by sector or by source from extracted time series data, applying the appropriate formula.
    */
   export interface Params {
-    readonly breakdownDimension: ActionParam.PrimitiveType<'string'>;
+    readonly breakdownType: ActionParam.PrimitiveType<'string'>;
 
-    readonly categoryLabel: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly consumptionValue: ActionParam.PrimitiveType<'double'>;
+    readonly consumptionUnit?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly dataQualityNote?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -103,11 +129,17 @@ export namespace computeConsumptionBreakdown {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly fiscalYear: ActionParam.PrimitiveType<'string'>;
+
+    readonly formulaExpression?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly referenceYear?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sharePercent?: ActionParam.PrimitiveType<'double'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly totalConsumption: ActionParam.PrimitiveType<'double'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +149,7 @@ export namespace computeConsumptionBreakdown {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Derive a consumption breakdown by sector or source from linked time series, computing absolute values and percentage shares.
+     * Compute a final energy consumption breakdown by sector or by source from extracted time series data, applying the appropriate formula.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: computeConsumptionBreakdown.Params,
@@ -132,29 +164,33 @@ export namespace computeConsumptionBreakdown {
 }
 
 /**
- * Derive a consumption breakdown by sector or source from linked time series, computing absolute values and percentage shares.
+ * Compute a final energy consumption breakdown by sector or by source from extracted time series data, applying the appropriate formula.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} breakdownDimension
- * @param {ActionParam.PrimitiveType<"string">} categoryLabel
- * @param {ActionParam.PrimitiveType<"double">} consumptionValue
+ * @param {ActionParam.PrimitiveType<"string">} breakdownType
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [consumptionUnit]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} [dataQualityNote]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} fiscalYear
+ * @param {ActionParam.PrimitiveType<"string">} [formulaExpression]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [referenceYear]
- * @param {ActionParam.PrimitiveType<"double">} [sharePercent]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} totalConsumption
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface computeConsumptionBreakdown extends ActionDefinition<computeConsumptionBreakdown.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'computeConsumptionBreakdown';
-    description: 'Derive a consumption breakdown by sector or source from linked time series, computing absolute values and percentage shares.';
+    description: 'Compute a final energy consumption breakdown by sector or by source from extracted time series data, applying the appropriate formula.';
     displayName: 'Compute Consumption Breakdown';
     modifiedEntities: {
       ConsumptionBreakdown: {

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-jp.go.meti.enecho under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,94 +128,25 @@ export const objSourceDocument = defineObject({
   apiName: "SourceDocument",
   displayName: "Source Document",
   pluralDisplayName: "Source Documents",
-  description: "A published PDF or data file from ENECHO (enecho.meti.go.jp), tracked by URL, retrieval date, SHA-256 hash, and release version.",
+  description: "A published METI/ENECHO energy statistics document (PDF or EDN) that serves as the authoritative primary source for downstream extraction.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    documentTitle: str(),
     sourceUrl: str(),
     publicationDate: ts(),
     retrievalDate: ts(),
-    sha256Hash: str(),
+    sha256Digest: str(),
     releaseVersion: str(),
-    isProvisional: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objEnergyTimeSeries = defineObject({
-  apiName: "EnergyTimeSeries",
-  displayName: "Energy Time Series",
-  pluralDisplayName: "Energy Time Serieses",
-  description: "A small reusable time-series dataset extracted from a source document, covering metrics like electricity output, consumption, or fuel mix.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    seriesName: str(),
-    unitOfMeasure: str(),
-    observationCount: int(),
-    referenceYear: int(),
-    lastUpdated: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objConsumptionBreakdown = defineObject({
-  apiName: "ConsumptionBreakdown",
-  displayName: "Consumption Breakdown",
-  pluralDisplayName: "Consumption Breakdowns",
-  description: "A derived analysis record showing final energy consumption by sector or by energy source, with computed totals and shares.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    breakdownDimension: str(),
-    categoryLabel: str(),
-    consumptionValue: dbl(),
-    sharePercent: dbl(),
-    referenceYear: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objAnalyticalReview = defineObject({
-  apiName: "AnalyticalReview",
-  displayName: "Analytical Review",
-  pluralDisplayName: "Analytical Reviews",
-  description: "An EDN-based analysis document containing derivation formulas, statistical conclusions, and data-quality caveats for a given fiscal year.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    reviewTitle: str(),
-    fiscalYear: int(),
-    derivationFormula: str(),
-    dataQualityNote: str(),
-    reviewDate: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,30 +156,127 @@ export const objSourceCatalogEntry = defineObject({
   apiName: "SourceCatalogEntry",
   displayName: "Source Catalog Entry",
   pluralDisplayName: "Source Catalog Entrys",
-  description: "A metadata record in source-catalog.edn tracking URL, issue date, retrieval date, hash, and revision-handling policy for each ENECHO publication.",
+  description: "A metadata record in the source catalog that tracks URL, publication date, retrieval date, SHA-256 digest, and revision handling policy for each source document.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     catalogUrl: str(),
-    issueDate: ts(),
-    retrievalDate: ts(),
+    catalogPublicationDate: ts(),
+    catalogRetrievalDate: ts(),
+    catalogSha256: str(),
     revisionPolicy: str(),
-    annexBackend: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkSourceDocumentYieldsTimeSeries = defineLink({
-  apiName: "sourceDocumentYieldsTimeSeries",
+export const objEnergyTimeSeries = defineObject({
+  apiName: "EnergyTimeSeries",
+  displayName: "Energy Time Series",
+  pluralDisplayName: "Energy Time Serieses",
+  description: "A small reusable time series extracted from source documents, representing energy consumption or production data points by sector, source, or period.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    seriesName: str(),
+    periodLabel: str(),
+    value: dbl(),
+    unit: str(),
+    sectorCode: str(),
+    sourceCode: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objConsumptionBreakdown = defineObject({
+  apiName: "ConsumptionBreakdown",
+  displayName: "Consumption Breakdown",
+  pluralDisplayName: "Consumption Breakdowns",
+  description: "A derived analytical record computing final energy consumption by sector or by source, with associated formulas and statistical results.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    breakdownType: str(),
+    fiscalYear: str(),
+    totalConsumption: dbl(),
+    consumptionUnit: str(),
+    formulaExpression: str(),
+    dataQualityNote: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objAnalyticalReview = defineObject({
+  apiName: "AnalyticalReview",
+  displayName: "Analytical Review",
+  pluralDisplayName: "Analytical Reviews",
+  description: "An analytical review document containing derived formulas, statistical values, interpretations, and data quality notes for a given fiscal year.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    reviewTitle: str(),
+    fiscalYear: str(),
+    reviewDate: ts(),
+    interpretation: str(),
+    isFinalized: bool(),
+    reviewerNotes: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkSourceDocumentCatalogEntry = defineLink({
+  apiName: "sourceDocumentCatalogEntry",
   one: {
     object: objSourceDocument,
+    metadata: {
+      apiName: "catalogEntries",
+      displayName: "catalogEntries",
+      pluralDisplayName: "catalogEntries",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSourceCatalogEntry,
     metadata: {
       apiName: "sourceDocument",
       displayName: "sourceDocument",
@@ -212,31 +284,36 @@ export const linkSourceDocumentYieldsTimeSeries = defineLink({
       visibility: "NORMAL",
     },
   },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSourceDocumentTimeSeries = defineLink({
+  apiName: "sourceDocumentTimeSeries",
+  one: {
+    object: objSourceDocument,
+    metadata: {
+      apiName: "timeSeriesRecords",
+      displayName: "timeSeriesRecords",
+      pluralDisplayName: "timeSeriesRecords",
+      visibility: "NORMAL",
+    },
+  },
   toMany: {
     object: objEnergyTimeSeries,
     metadata: {
-      apiName: "extractedTimeSeries",
-      displayName: "extractedTimeSeries",
-      pluralDisplayName: "extractedTimeSeries",
+      apiName: "sourceDocument",
+      displayName: "sourceDocument",
+      pluralDisplayName: "sourceDocument",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkTimeSeriesFeedsConsumptionBreakdown = defineLink({
-  apiName: "timeSeriesFeedsConsumptionBreakdown",
+export const linkTimeSeriesConsumptionBreakdown = defineLink({
+  apiName: "timeSeriesConsumptionBreakdown",
   one: {
     object: objEnergyTimeSeries,
-    metadata: {
-      apiName: "timeSeries",
-      displayName: "timeSeries",
-      pluralDisplayName: "timeSeries",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objConsumptionBreakdown,
     metadata: {
       apiName: "breakdownRecords",
       displayName: "breakdownRecords",
@@ -244,59 +321,31 @@ export const linkTimeSeriesFeedsConsumptionBreakdown = defineLink({
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkAnalyticalReviewCitesSourceDocument = defineLink({
-  apiName: "analyticalReviewCitesSourceDocument",
-  one: {
-    object: objAnalyticalReview,
-    metadata: {
-      apiName: "analyticalReview",
-      displayName: "analyticalReview",
-      pluralDisplayName: "analyticalReview",
-      visibility: "NORMAL",
-    },
-  },
   toMany: {
-    object: objSourceDocument,
+    object: objConsumptionBreakdown,
     metadata: {
-      apiName: "citedSourceDocuments",
-      displayName: "citedSourceDocuments",
-      pluralDisplayName: "citedSourceDocuments",
+      apiName: "timeSeries",
+      displayName: "timeSeries",
+      pluralDisplayName: "timeSeries",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSourceCatalogEntryTracksSourceDocument = defineLink({
-  apiName: "sourceCatalogEntryTracksSourceDocument",
-  one: {
-    object: objSourceCatalogEntry,
-    metadata: {
-      apiName: "sourceCatalogEntry",
-      displayName: "sourceCatalogEntry",
-      pluralDisplayName: "sourceCatalogEntry",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objSourceDocument,
-    metadata: {
-      apiName: "trackedSourceDocuments",
-      displayName: "trackedSourceDocuments",
-      pluralDisplayName: "trackedSourceDocuments",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkConsumptionBreakdownInformedByReview = defineLink({
-  apiName: "consumptionBreakdownInformedByReview",
+export const linkConsumptionBreakdownAnalyticalReview = defineLink({
+  apiName: "consumptionBreakdownAnalyticalReview",
   one: {
     object: objConsumptionBreakdown,
+    metadata: {
+      apiName: "reviewRecords",
+      displayName: "reviewRecords",
+      pluralDisplayName: "reviewRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objAnalyticalReview,
     metadata: {
       apiName: "consumptionBreakdown",
       displayName: "consumptionBreakdown",
@@ -304,86 +353,89 @@ export const linkConsumptionBreakdownInformedByReview = defineLink({
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objAnalyticalReview,
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSourceCatalogEntrySourceDocument = defineLink({
+  apiName: "sourceCatalogEntrySourceDocument",
+  one: {
+    object: objSourceCatalogEntry,
     metadata: {
-      apiName: "supportingReviews",
-      displayName: "supportingReviews",
-      pluralDisplayName: "supportingReviews",
+      apiName: "sourceDocuments",
+      displayName: "sourceDocuments",
+      pluralDisplayName: "sourceDocuments",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSourceDocument,
+    metadata: {
+      apiName: "catalogEntry",
+      displayName: "catalogEntry",
+      pluralDisplayName: "catalogEntry",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "metiEnechoEnergyStatisticsToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "metiEnechoEnergyStatisticsGovernedRecords",
+      displayName: "metiEnechoEnergyStatisticsGovernedRecords",
+      pluralDisplayName: "metiEnechoEnergyStatisticsGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSourceDocument,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "metiEnechoEnergyStatisticsToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "metiEnechoEnergyStatisticsDomainItems",
+      displayName: "metiEnechoEnergyStatisticsDomainItems",
+      pluralDisplayName: "metiEnechoEnergyStatisticsDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objSourceDocument,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterSourceDocument = defineCreateObjectAction({
   objectType: objSourceDocument,
   apiName: "register-source-document",
   displayName: "Register Source Document",
-  description: "Register a newly retrieved ENECHO publication with its URL, SHA-256 hash, release version, and provisional/final flag.",
+  description: "Register a new METI/ENECHO source document into the ontology, capturing URL, publication date, retrieval date, SHA-256 digest, and release version.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    documentTitle: reqStr(),
     sourceUrl: reqStr(),
     publicationDate: reqTs(),
-    retrievalDate: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionExtractEnergyTimeSeries = defineCreateObjectAction({
-  objectType: objEnergyTimeSeries,
-  apiName: "extract-energy-time-series",
-  displayName: "Extract Energy Time Series",
-  description: "Extract a reusable time series from a source document, recording the unit of measure, observation count, and reference year.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    seriesName: reqStr(),
-    unitOfMeasure: reqStr(),
-    observationCount: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionComputeConsumptionBreakdown = defineCreateObjectAction({
-  objectType: objConsumptionBreakdown,
-  apiName: "compute-consumption-breakdown",
-  displayName: "Compute Consumption Breakdown",
-  description: "Derive a consumption breakdown by sector or source from linked time series, computing absolute values and percentage shares.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    breakdownDimension: reqStr(),
-    categoryLabel: reqStr(),
-    consumptionValue: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAuthorAnalyticalReview = defineCreateObjectAction({
-  objectType: objAnalyticalReview,
-  apiName: "author-analytical-review",
-  displayName: "Author Analytical Review",
-  description: "Create or update an analytical review document with derivation formulas, statistical conclusions, and data-quality caveats.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    reviewTitle: reqStr(),
-    fiscalYear: reqInt(),
-    derivationFormula: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -396,13 +448,70 @@ export const actionUpdateSourceCatalogEntry = defineCreateObjectAction({
   objectType: objSourceCatalogEntry,
   apiName: "update-source-catalog-entry",
   displayName: "Update Source Catalog Entry",
-  description: "Add or revise a catalog entry tracking a source's URL, issue date, retrieval date, hash, and revision-handling policy.",
+  description: "Update an existing source catalog entry with revised URL, retrieval date, or revision policy when a new release of the source document is detected.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     catalogUrl: reqStr(),
-    issueDate: reqTs(),
-    retrievalDate: reqTs(),
+    catalogPublicationDate: reqTs(),
+    catalogRetrievalDate: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionExtractEnergyTimeSeries = defineCreateObjectAction({
+  objectType: objEnergyTimeSeries,
+  apiName: "extract-energy-time-series",
+  displayName: "Extract Energy Time Series",
+  description: "Extract individual time series data points from a source document, recording period, value, unit, sector, and source codes.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    seriesName: reqStr(),
+    periodLabel: reqStr(),
+    value: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionComputeConsumptionBreakdown = defineCreateObjectAction({
+  objectType: objConsumptionBreakdown,
+  apiName: "compute-consumption-breakdown",
+  displayName: "Compute Consumption Breakdown",
+  description: "Compute a final energy consumption breakdown by sector or by source from extracted time series data, applying the appropriate formula.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    breakdownType: reqStr(),
+    fiscalYear: reqStr(),
+    totalConsumption: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionAuthorAnalyticalReview = defineCreateObjectAction({
+  objectType: objAnalyticalReview,
+  apiName: "author-analytical-review",
+  displayName: "Author Analytical Review",
+  description: "Author or update an analytical review document that synthesizes consumption breakdowns with interpretations, formulas, and data quality notes.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    reviewTitle: reqStr(),
+    fiscalYear: reqStr(),
+    reviewDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

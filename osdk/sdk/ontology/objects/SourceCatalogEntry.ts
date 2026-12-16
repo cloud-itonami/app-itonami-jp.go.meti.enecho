@@ -17,30 +17,53 @@ import type {
 
 export namespace SourceCatalogEntry {
   export type PropertyKeys =
-    | 'annexBackend'
+    | 'canonicalTargetId'
+    | 'catalogPublicationDate'
+    | 'catalogRetrievalDate'
+    | 'catalogSha256'
     | 'catalogUrl'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'issueDate'
-    | 'retrievalDate'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'revisionPolicy'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceCatalogEntry: SourceDocument.ObjectSet;
+    readonly sourceDocument: $SingleLinkAccessor<SourceDocument>;
+    readonly sourceDocuments: SourceDocument.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AnnexBackend'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly annexBackend: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CatalogPublicationDate'
+     */
+    readonly catalogPublicationDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CatalogRetrievalDate'
+     */
+    readonly catalogRetrievalDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CatalogSha256'
+     */
+    readonly catalogSha256: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,15 +103,21 @@ export namespace SourceCatalogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'IssueDate'
+     *   display name: 'IsActive'
      */
-    readonly issueDate: $PropType['timestamp'] | undefined;
+    readonly isActive: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetrievalDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly retrievalDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +166,7 @@ export interface SourceCatalogEntry extends $ObjectTypeDefinition {
     strictProps: SourceCatalogEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'SourceCatalogEntry';
-    description: 'A metadata record in source-catalog.edn tracking URL, issue date, retrieval date, hash, and revision-handling policy for each ENECHO publication.';
+    description: 'A metadata record in the source catalog that tracks URL, publication date, retrieval date, SHA-256 digest, and revision handling policy for each source document.';
     displayName: 'Source Catalog Entry';
     icon: {
       type: 'blueprint';
@@ -146,13 +175,14 @@ export interface SourceCatalogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceCatalogEntry: $ObjectMetadata.Link<SourceDocument, true>;
+      sourceDocument: $ObjectMetadata.Link<SourceDocument, false>;
+      sourceDocuments: $ObjectMetadata.Link<SourceDocument, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +191,27 @@ export interface SourceCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AnnexBackend'
+       *   display name: 'CanonicalTargetId'
        */
-      annexBackend: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CatalogPublicationDate'
+       */
+      catalogPublicationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CatalogRetrievalDate'
+       */
+      catalogRetrievalDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CatalogSha256'
+       */
+      catalogSha256: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,15 +251,21 @@ export interface SourceCatalogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IssueDate'
+       *   display name: 'IsActive'
        */
-      issueDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetrievalDate'
+       *   display name: 'OntologyVerificationState'
        */
-      retrievalDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
